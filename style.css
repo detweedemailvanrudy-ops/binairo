@@ -1,0 +1,200 @@
+:root {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-hover: #334155;
+  --border: #334155;
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+  --zero-bg: #1d4ed8;
+  --zero-text: #eff6ff;
+  --one-bg: #059669;
+  --one-text: #ecfdf5;
+  --fixed-ring: rgba(255, 255, 255, 0.35);
+  --error-bg: #dc2626;
+  --accent: #38bdf8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+html, body {
+  height: 100%;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow: hidden;
+  touch-action: manipulation;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100dvh;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* Header */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.size-selector {
+  display: flex;
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 3px;
+  border: 1px solid var(--border);
+}
+
+button {
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.08s ease, background-color 0.15s ease;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+.btn-size {
+  background: transparent;
+  color: var(--text-muted);
+  padding: 6px 10px;
+}
+
+.btn-size.active {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.btn-action {
+  background: var(--accent);
+  color: #0f172a;
+  padding: 9px 14px;
+}
+
+/* Speelveld */
+.board-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: 16px;
+}
+
+.board {
+  display: grid;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-width: min(90vw, 56vh);
+  gap: 6px;
+  background: var(--surface);
+  padding: 8px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+}
+
+.cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  color: var(--text);
+  border-radius: 8px;
+  font-size: clamp(1.2rem, 5vw, 1.75rem);
+  font-weight: 700;
+  border: 2px solid transparent;
+}
+
+.cell.val-0 {
+  background: var(--zero-bg);
+  color: var(--zero-text);
+}
+
+.cell.val-1 {
+  background: var(--one-bg);
+  color: var(--one-text);
+}
+
+.cell.fixed {
+  border-color: var(--fixed-ring);
+  opacity: 0.92;
+}
+
+.cell.fixed::after {
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+  transform: translate(11px, -11px);
+}
+
+.cell {
+  position: relative;
+}
+
+.cell.error {
+  background: var(--error-bg) !important;
+  color: #fff !important;
+}
+
+.status-message {
+  min-height: 1.4em;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.status-message.win {
+  color: #34d399;
+  font-weight: 700;
+}
+
+.status-message.warn {
+  color: #f87171;
+}
+
+/* Footer */
+.bottom-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 13px;
+  font-size: 1rem;
+}
