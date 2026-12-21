@@ -12,7 +12,10 @@
 <body>
   <div class="app">
     <header class="top-bar">
-      <h1>Binairo</h1>
+      <div class="title-group">
+        <h1>Binairo</h1>
+        <div id="timer" class="timer" aria-label="Verstreken tijd">00:00</div>
+      </div>
       <div class="controls">
         <div class="size-selector" role="group" aria-label="Bordgrootte">
           <button type="button" class="btn-size active" data-size="6">6×6</button>
@@ -28,9 +31,34 @@
     </main>
 
     <footer class="bottom-bar">
+      <button type="button" id="btn-undo" class="btn-secondary" disabled>Undo</button>
       <button type="button" id="btn-reset" class="btn-secondary">Opnieuw</button>
       <button type="button" id="btn-check" class="btn-secondary">Controleer</button>
     </footer>
+  </div>
+
+  <!-- Bevestigingsvenster -->
+  <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-card">
+      <h2 id="confirm-title">Zeker weten?</h2>
+      <p id="confirm-text" class="modal-text">Je huidige voortgang gaat verloren.</p>
+      <div class="modal-actions">
+        <button type="button" id="confirm-cancel" class="btn-secondary">Annuleren</button>
+        <button type="button" id="confirm-ok" class="btn-action">Ja, doorgaan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Win-venster -->
+  <div id="win-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="win-title">
+    <div class="modal-card">
+      <h2 id="win-title">Opgelost!</h2>
+      <p id="win-text" class="modal-text">Je hebt de puzzel voltooid in 00:00.</p>
+      <div class="modal-actions">
+        <button type="button" id="win-close" class="btn-secondary">Bekijk bord</button>
+        <button type="button" id="win-new" class="btn-action">Nieuw spel</button>
+      </div>
+    </div>
   </div>
 
   <script src="app.js"></script>

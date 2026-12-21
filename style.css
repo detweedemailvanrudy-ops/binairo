@@ -11,7 +11,9 @@
   --one-text: #ecfdf5;
   --fixed-ring: rgba(255, 255, 255, 0.35);
   --error-bg: #dc2626;
+  --dup-outline: #facc15;
   --accent: #38bdf8;
+  --size: 6;
 }
 
 * {
@@ -46,13 +48,30 @@ html, body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+}
+
+.title-group {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
 }
 
 h1 {
-  font-size: 1.5rem;
+  font-size: 1.45rem;
   font-weight: 700;
   letter-spacing: -0.02em;
+}
+
+.timer {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 4px 8px;
+  border-radius: 8px;
 }
 
 .controls {
@@ -76,11 +95,16 @@ button {
   border: none;
   border-radius: 8px;
   cursor: pointer;
-  transition: transform 0.08s ease, background-color 0.15s ease;
+  transition: transform 0.08s ease, background-color 0.15s ease, opacity 0.15s ease;
 }
 
-button:active {
+button:active:not(:disabled) {
   transform: scale(0.96);
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 
 .btn-size {
@@ -107,14 +131,17 @@ button:active {
   align-items: center;
   justify-content: center;
   flex: 1;
-  gap: 16px;
+  gap: 14px;
+  min-height: 0;
 }
 
 .board {
   display: grid;
+  grid-template-columns: repeat(var(--size), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--size), minmax(0, 1fr));
   width: 100%;
   aspect-ratio: 1 / 1;
-  max-width: min(90vw, 56vh);
+  max-width: min(92vw, 56vh);
   gap: 6px;
   background: var(--surface);
   padding: 8px;
@@ -123,13 +150,18 @@ button:active {
 }
 
 .cell {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
   background: var(--bg);
   color: var(--text);
   border-radius: 8px;
-  font-size: clamp(1.2rem, 5vw, 1.75rem);
+  font-size: clamp(1.15rem, 4.8vw, 1.75rem);
   font-weight: 700;
   border: 2px solid transparent;
 }
@@ -146,7 +178,7 @@ button:active {
 
 .cell.fixed {
   border-color: var(--fixed-ring);
-  opacity: 0.92;
+  opacity: 0.94;
 }
 
 .cell.fixed::after {
@@ -155,17 +187,18 @@ button:active {
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.6);
-  transform: translate(11px, -11px);
-}
-
-.cell {
-  position: relative;
+  background: rgba(255, 255, 255, 0.65);
+  top: 6px;
+  right: 6px;
 }
 
 .cell.error {
   background: var(--error-bg) !important;
   color: #fff !important;
+}
+
+.cell.dup-error {
+  box-shadow: inset 0 0 0 2.5px var(--dup-outline);
 }
 
 .status-message {
@@ -187,14 +220,59 @@ button:active {
 /* Footer */
 .bottom-bar {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
 }
 
 .btn-secondary {
   background: var(--surface);
   color: var(--text);
   border: 1px solid var(--border);
-  padding: 13px;
-  font-size: 1rem;
+  padding: 13px 10px;
+  font-size: 0.95rem;
+}
+
+/* Modals */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 50;
+}
+
+.modal-backdrop.hidden {
+  display: none;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 340px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-card h2 {
+  font-size: 1.25rem;
+}
+
+.modal-text {
+  color: var(--text-muted);
+  font-size: 0.98rem;
+  line-height: 1.4;
+}
+
+.modal-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 4px;
 }
